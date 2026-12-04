@@ -3,250 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>minvana — The world in 60 seconds.</title>
-<meta name="description" content="minvana — the world in 60 seconds. One story, one minute: watch the briefing, listen to it, or read the companion piece. Three stories every morning.">
-<link rel="icon" type="image/svg+xml" href="assets/minvana-60-icon.svg">
-<link rel="stylesheet" href="styles.css">
-<link rel="canonical" href="https://minvana.com/">
-<meta property="og:site_name" content="minvana">
-<meta property="og:title" content="minvana — The world in 60 seconds.">
-<meta property="og:description" content="One story, one minute: watch the briefing, listen to it, or read the companion piece.">
-<meta property="og:url" content="https://minvana.com/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="minvana — The world in 60 seconds.">
-<meta name="twitter:description" content="One story, one minute: watch the briefing, listen to it, or read the companion piece.">
+<title>Minvana — Sikh Talks</title>
+<meta name="description" content="Sri Guru Granth Sahib, in Punjabi — katha, paath and meanings.">
+<style>
+  @font-face {
+    font-family: "Sant Lipi";
+    src: url("fonts/SantLipi-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #e9e4d8;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 30%, rgba(212, 175, 55, 0.10) 0%, rgba(212, 175, 55, 0) 60%),
+      radial-gradient(ellipse 120% 70% at 50% 38%, rgba(23, 78, 99, 0.55) 0%, rgba(23, 78, 99, 0) 65%),
+      radial-gradient(ellipse 160% 110% at 50% 115%, rgba(10, 46, 66, 0.8) 0%, rgba(10, 46, 66, 0) 60%),
+      linear-gradient(180deg, #030c14 0%, #051623 48%, #02090f 100%);
+    background-color: #030c14;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 34px 24px 28px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wordmark {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.55em;
+    text-indent: 0.55em; /* balances the trailing letter-spacing */
+    color: rgba(233, 228, 216, 0.55);
+    text-transform: uppercase;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .ik-onkar {
+    font-family: "Sant Lipi", sans-serif;
+    font-size: 92px;
+    line-height: 1.15;
+    color: #d9b45b;
+    background: linear-gradient(180deg, #f3dd9a 0%, #d9b45b 55%, #b8912f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 26px rgba(217, 180, 91, 0.35));
+    margin-top: 8px;
+  }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #f4efe3;
+    margin-top: 26px;
+  }
+
+  .tagline {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: rgba(233, 228, 216, 0.66);
+    margin-top: 12px;
+    max-width: 320px;
+  }
+
+  .japji {
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(217, 180, 91, 0.16);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .japji-title {
+    font-family: "Sant Lipi", sans-serif;
+    font-size: 40px;
+    line-height: 1.3;
+    color: #e7c877;
+    text-shadow: 0 0 22px rgba(217, 180, 91, 0.22);
+  }
+
+  .japji-line {
+    font-size: 14.5px;
+    color: rgba(233, 228, 216, 0.62);
+    margin-top: 10px;
+  }
+
+  .download-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 34px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e8cc7d 0%, #cfa64a 100%);
+    color: #231a05;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 6px 28px rgba(207, 166, 74, 0.28);
+  }
+
+  .download-btn:active { transform: translateY(1px); }
+
+  .links {
+    margin-top: 46px;
+    font-size: 14.5px;
+    color: rgba(233, 228, 216, 0.5);
+  }
+
+  .links a {
+    color: rgba(233, 228, 216, 0.82);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(217, 180, 91, 0.35);
+    padding-bottom: 2px;
+  }
+
+  .links .sep { margin: 0 10px; color: rgba(217, 180, 91, 0.5); }
+
+  footer {
+    margin-top: 44px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: rgba(233, 228, 216, 0.38);
+  }
+</style>
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="minvana home"><img src="assets/minvana-header-lockup.svg" alt="minvana"></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="site" id="primary-nav">
-      <a href="#featured">Briefings</a>
-      <a href="#segments">Segments</a>
-      <a href="#daily">Daily Minute</a>
-      <a href="#follow">Follow</a>
+  <div class="wordmark">Minvana</div>
+
+  <main>
+    <div class="ik-onkar">ੴ</div>
+
+    <h1>Sikh Talks</h1>
+    <p class="tagline">Sri Guru Granth Sahib, in Punjabi — katha, paath and meanings.</p>
+
+    <section class="japji">
+      <div class="japji-title">ਜਪੁਜੀ ਸਾਹਿਬ</div>
+      <p class="japji-line">Japji Sahib with Arth and Amal. Free PDF.</p>
+      <a class="download-btn" href="JAPJI_RELEASE_URL">Download the PDF</a>
+    </section>
+
+    <!-- APP SECTION: when the app launches, add its download block here,
+         directly below the Japji section. No other changes needed. -->
+
+    <nav class="links">
+      <a href="https://open.spotify.com/show/4Xt8Oh3QxWXCZR8Dqzm79h">Listen on Spotify</a><span class="sep">·</span><a href="https://www.youtube.com/@LogicalSikhTalks">Watch on YouTube</a>
     </nav>
-  </div>
-</header>
+  </main>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">The world in 60 seconds</div>
-    <h1>One story.<br>One minute.</h1>
-    <p class="sub">Every briefing is a 60-second video. Watch it, listen to it, or read the companion piece — your call.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#featured">▶ Watch today's briefing</a>
-      <a class="btn btn-ghost" href="#newsletter">Get the Daily Minute</a>
-      <a class="btn btn-ghost" href="#follow">Follow everywhere</a>
-    </div>
-  </div>
-</section>
+  <footer>Sikh Talks · Minvana</footer>
 
-<main class="wrap">
-
-  <!-- FEATURED BRIEFING -->
-  <div class="eyebrow" id="featured" style="margin-bottom:12px">Today's briefing</div>
-  <section class="feature">
-    <div class="phone">
-      <iframe src="https://www.youtube.com/embed/f5wwsnzIy4w" title="iPhone 18 Pro is ROTTEN on arrival?! — minvana 60-second briefing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-    <div class="feat-body">
-      <div class="kicker">Technology · 60-second briefing</div>
-      <h2>iPhone 18 Pro is ROTTEN on arrival?!</h2>
-      <p class="dek">Panic-full reboots, green &amp; pink display lines no reset can fix, speaker crackle, pink camera halos — five early problem reports on Apple's $1,200 flagship, in sixty seconds.</p>
-      <div class="stamps">
-        <span class="stamp">0:00 The Hook</span>
-        <span class="stamp">0:20 The Context</span>
-        <span class="stamp">0:40 The Twist</span>
-        <span class="stamp">1:00 The Takeaway</span>
-      </div>
-      <div class="minute-box">
-        <h3>Your 60 seconds</h3>
-        <ul>
-          <li>Early iPhone 18 Pro units are rebooting with "panic-full" kernel errors days after launch.</li>
-          <li>Green and pink display lines survive full resets — that points to hardware, not software.</li>
-          <li>Apple's 14-day return window is the clock that matters: it closes October 2.</li>
-        </ul>
-      </div>
-      <div class="feat-actions">
-        <a class="btn btn-primary btn-sm" href="https://www.youtube.com/shorts/f5wwsnzIy4w" target="_blank" rel="noopener">▶ Watch</a>
-        <details class="listen">
-          <summary>🎧 Listen · 0:53</summary>
-          <audio controls preload="none" src="assets/audio/iphone18-pro-problems-60s.mp3"></audio>
-        </details>
-      </div>
-      <div class="feat-follow"><a href="#follow">Follow @minvana60 — a new 60 seconds, every day &rarr;</a></div>
-    </div>
-  </section>
-
-  <!-- DAILY MINUTE -->
-  <h2 class="section-title" id="daily">Your Daily Minute</h2>
-  <p class="section-sub">Three stories, sixty seconds each, every morning. The newsletter version lands in your inbox.</p>
-  <section class="daily">
-    <div class="daily-head"><h2>Today</h2><span class="date" id="today-date"></span></div>
-    <div class="minute-row">
-      <div class="meta"><div class="cat">Technology</div><h3><a href="#featured">iPhone 18 Pro is ROTTEN on arrival?!</a></h3></div>
-      <div class="actions"><a href="https://www.youtube.com/shorts/f5wwsnzIy4w" target="_blank" rel="noopener">Watch</a><a href="assets/audio/iphone18-pro-problems-60s.mp3">Listen</a></div>
-    </div>
-    <div class="minute-row">
-      <div class="meta"><div class="cat">Markets &amp; Finance</div><h3><a href="#briefings">Why $100 oil starts in this 21-mile strait</a></h3></div>
-      <div class="actions"><a href="https://www.youtube.com/shorts/oyDKWj8zn2I" target="_blank" rel="noopener">Watch</a><a href="assets/audio/hormuz-100-oil-60s.mp3">Listen</a></div>
-    </div>
-    <div class="minute-row">
-      <div class="meta"><div class="cat">Technology</div><h3><a href="#briefings">AI's electricity problem</a></h3></div>
-      <div class="actions"><a href="assets/audio/ai-electricity-problem-60s.mp3">Listen</a></div>
-    </div>
-  </section>
-
-  <!-- SEGMENTS -->
-  <h2 class="section-title" id="segments">Segments</h2>
-  <p class="section-sub">Seven lenses on the world. Every story is a 60-second briefing first.</p>
-  <div class="seg-grid">
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Markets &amp; Finance</h3><p>Money, markets, and the forces moving them.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Technology</h3><p>AI, gadgets, and the people building the future.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>India</h3><p>The world's biggest story engine, in a minute.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Science</h3><p>Discoveries that change what we know.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Psychology</h3><p>Why humans do what they do.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Ideas</h3><p>Mental models worth stealing.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Sports</h3><p>Records, rivalries, results — fast.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>Health &amp; Fitness</h3><p>Training, nutrition, and what the science actually says.</p></a>
-    <a class="seg" href="archive.html"><div class="t">Segment</div><h3>History</h3><p>Empires, turning points, and the stories behind them.</p></a>
-  </div>
-
-  <!-- START HERE -->
-  <h2 class="section-title">New here? Start with these.</h2>
-  <p class="section-sub">The newest briefings first — plus three that show what Minvana does. Or roll the dice.</p>
-  <div class="grid">
-    <article class="card">
-      <div class="tag-row"><span class="tag">Science</span></div>
-      <div class="date">October 25, 2026</div>
-      <h3><a href="posts/sun-went-out-part-1.html">What If the Sun Went Out?</a></h3>
-      <p>The sun stops shining, and nobody knows for eight minutes. Then the sky goes space-black, photosynthesis halts, and the average temperature falls below freezing within a week.</p>
-      <div class="row"><a href="posts/sun-went-out-part-1.html">Read &rarr;</a><a href="https://www.youtube.com/shorts/NBcBi03bBCA" target="_blank" rel="noopener">Watch &rarr;</a></div>
-    </article>
-    <article class="card">
-      <div class="tag-row"><span class="tag">Science</span></div>
-      <div class="date">October 25, 2026</div>
-      <h3><a href="posts/sun-went-out-part-2.html">The Year Earth Froze</a></h3>
-      <p>A month into the dark, the fields are dead and the grid runs on stored energy — while the ice sealing the oceans does something nobody expects.</p>
-      <div class="row"><a href="posts/sun-went-out-part-2.html">Read &rarr;</a><a href="https://www.youtube.com/shorts/1d2aQUpjTUI" target="_blank" rel="noopener">Watch &rarr;</a></div>
-    </article>
-    <article class="card">
-      <div class="tag-row"><span class="tag">Science</span></div>
-      <div class="date">October 25, 2026</div>
-      <h3><a href="posts/sun-went-out-part-3.html">What Survives a Year Without the Sun?</a></h3>
-      <p>At an estimated minus 100 degrees the surface is a frozen museum. Two kilometres down, an entire world never needed the sun at all.</p>
-      <div class="row"><a href="posts/sun-went-out-part-3.html">Read &rarr;</a><a href="https://www.youtube.com/shorts/xgleFkFanjw" target="_blank" rel="noopener">Watch &rarr;</a></div>
-    </article>
-    <article class="card">
-      <div class="tag-row"><span class="tag">Technology</span></div>
-      <div class="date">October 1, 2026</div>
-      <h3><a href="https://www.youtube.com/shorts/f5wwsnzIy4w" target="_blank" rel="noopener">iPhone 18 Pro is ROTTEN on arrival?!</a></h3>
-      <p>Five early problem reports on Apple's $1,200 flagship — reboots, display lines, speaker crackle, camera halos.</p>
-      <div class="row"><a href="https://www.youtube.com/shorts/f5wwsnzIy4w" target="_blank" rel="noopener">Watch &rarr;</a><a href="assets/audio/iphone18-pro-problems-60s.mp3">Listen &rarr;</a></div>
-    </article>
-    <article class="card">
-      <div class="tag-row"><span class="tag">Markets &amp; Finance</span></div>
-      <div class="date">October 1, 2026</div>
-      <h3><a href="https://www.youtube.com/shorts/oyDKWj8zn2I" target="_blank" rel="noopener">Why $100 oil starts in this 21-mile strait</a></h3>
-      <p>Hormuz, Malacca, and the Cape of Good Hope carry two-thirds of the world's seaborne oil. Brent just crossed $100.</p>
-      <div class="row"><a href="https://www.youtube.com/shorts/oyDKWj8zn2I" target="_blank" rel="noopener">Watch &rarr;</a><a href="assets/audio/hormuz-100-oil-60s.mp3">Listen &rarr;</a></div>
-    </article>
-    <article class="card">
-      <div class="tag-row"><span class="tag">Technology</span></div>
-      <div class="date">September 30, 2026</div>
-      <h3><a href="https://www.youtube.com/shorts/eJxn-Tu3vCo" target="_blank" rel="noopener">3 Big AI Stories in 60 Seconds</a></h3>
-      <p>A White House safety pact, an IPO filing warning of human extinction, and a $30 billion raise — the biggest AI news day of the year.</p>
-      <div class="row"><a href="https://www.youtube.com/shorts/eJxn-Tu3vCo" target="_blank" rel="noopener">Watch &rarr;</a><a href="assets/audio/ai-news-roundup.mp3">Listen &rarr;</a></div>
-    </article>
-  </div>
-  <div style="text-align:center; margin: 4px 0 12px;">
-    <button class="btn btn-primary" id="surprise-btn" style="border:0; cursor:pointer; font-family:inherit;">&#127922; Surprise me &mdash; 60 seconds, dealer&rsquo;s choice</button>
-    <div style="margin-top:12px;"><a href="archive.html" style="font-size:14px; font-weight:600;">Browse the full archive &rarr;</a></div>
-  </div>
-
-  <!-- FOLLOW EVERYWHERE -->
-  <h2 class="section-title" id="follow">Follow Minvana everywhere.</h2>
-  <p class="section-sub">One minute a day, wherever you already scroll. Same briefing, every platform.</p>
-  <div class="seg-grid">
-    <a class="seg" href="https://www.youtube.com/@minvana60" target="_blank" rel="noopener"><div class="t">@minvana60</div><h3>YouTube</h3><p>Daily 60-second Shorts — the main stage.</p><div class="go">Subscribe &rarr;</div></a>
-    <a class="seg" href="https://www.tiktok.com/@minvana60" target="_blank" rel="noopener"><div class="t">@minvana60</div><h3>TikTok</h3><p>The same 60 seconds, cut for the For You page.</p><div class="go">Follow &rarr;</div></a>
-    <a class="seg" href="https://www.instagram.com/minvana60" target="_blank" rel="noopener"><div class="t">@minvana60</div><h3>Instagram</h3><p>Reels and the Daily Minute, in your feed.</p><div class="go">Follow &rarr;</div></a>
-    <a class="seg" href="https://www.facebook.com/minvana60" target="_blank" rel="noopener"><div class="t">@minvana60</div><h3>Facebook</h3><p>Watch and share the minute with everyone.</p><div class="go">Follow &rarr;</div></a>
-    <a class="seg" href="https://x.com/Minvana60" target="_blank" rel="noopener"><div class="t">@Minvana60</div><h3>X</h3><p>The 60-second take on what's happening now.</p><div class="go">Follow &rarr;</div></a>
-    <a class="seg" href="https://minvana.com/podcast.xml" target="_blank" rel="noopener"><div class="t">Minvana Minute</div><h3>Podcast</h3><p>The briefing as audio — three stories, on the go.</p><div class="go">Listen &rarr;</div></a>
-  </div>
-
-  <!-- NEWSLETTER -->
-  <section class="nl-band" id="newsletter">
-    <h2>The Daily Minute. <span class="accent">Free, every morning.</span></h2>
-    <p>Three global stories in sixty seconds — the briefings you watched, in your inbox before your coffee.</p>
-    <form action="https://app.kit.com/forms/9985665/subscriptions" method="post">
-      <input type="email" name="email_address" placeholder="you@example.com" required aria-label="Email address">
-      <button type="submit">Subscribe</button>
-    </form>
-    <small>No spam. Unsubscribe anytime. AI-assisted, human-verified.</small>
-    <p class="alt">Prefer feeds over inboxes? <a href="#follow">Follow @minvana60 everywhere</a> — same 60 seconds.</p>
-  </section>
-
-</main>
-
-<footer class="site">
-  <div class="wrap">
-    <div>© 2026 minvana · The world in 60 seconds.</div>
-    <div><a href="archive.html">Archive</a><a href="disclaimer.html">Disclaimer</a><a href="https://www.youtube.com/@minvana60" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@minvana60" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/minvana60" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/minvana60" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/Minvana60" target="_blank" rel="noopener">X</a></div>
-  </div>
-</footer>
-
-<script>
-document.getElementById('today-date').textContent =
-  new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-
-// Hamburger menu (small screens)
-(function () {
-  var header = document.querySelector('header.site');
-  var btn = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('primary-nav');
-  if (!header || !btn || !nav) return;
-  function setOpen(open) {
-    header.classList.toggle('nav-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  btn.addEventListener('click', function () {
-    setOpen(!header.classList.contains('nav-open'));
-  });
-  nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 600) setOpen(false);
-  });
-})();
-
-// Surprise me — dealer's choice: a random 60-second Short
-(function () {
-  var btn = document.getElementById('surprise-btn');
-  if (!btn) return;
-  var shorts = [
-    'https://www.youtube.com/shorts/f5wwsnzIy4w',
-    'https://www.youtube.com/shorts/oyDKWj8zn2I',
-    'https://www.youtube.com/shorts/eJxn-Tu3vCo',
-    'https://www.youtube.com/shorts/SwASqwKiPe8',
-    'https://www.youtube.com/shorts/yGYqhonsPTA'
-  ];
-  btn.addEventListener('click', function () {
-    window.open(shorts[Math.floor(Math.random() * shorts.length)], '_blank', 'noopener');
-  });
-})();
-</script>
 </body>
 </html>
